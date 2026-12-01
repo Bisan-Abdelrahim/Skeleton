@@ -122,3 +122,22 @@ This structure improves modularity, separation of concerns, and future extensibi
 - Separated shared functionality and external integrations from domain-specific business logic.
 
 Additional modules will be introduced only when required to avoid overengineering.
+
+## 9. DRF Configuration
+
+- Centralized REST Framework settings in `base.py`.
+- Configured session-based authentication.
+- Required authentication by default.
+- Created a reusable pagination class in `common/`.
+
+This ensures consistent API behavior and secure defaults.
+
+## 10. Code Quality and Testing
+
+- Configured Ruff for linting and formatting.
+- Configured Pytest in `pyproject.toml`.
+- Prepared an isolated PostgreSQL test database.
+- Organized application-level and project-level tests.
+- Added initial user model and settings tests.
+
+This ensures consistent code quality and prepares the project for automated testing.

@@ -2,13 +2,12 @@ from .base import *
 
 DEBUG = False
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": ":memory:",
-    }
-}
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 
-EMAIL_BACKEND = (
-    "django.core.mail.backends.locmem.EmailBackend"
-)
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.MD5PasswordHasher",
+]
+
+DATABASES["default"]["TEST"] = {
+    "NAME": "test_finalproject",
+}
