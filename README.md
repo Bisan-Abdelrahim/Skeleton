@@ -141,3 +141,22 @@ This ensures consistent API behavior and secure defaults.
 - Added initial user model and settings tests.
 
 This ensures consistent code quality and prepares the project for automated testing.
+
+
+## External Media Storage
+
+- Added `django-storages` with S3 support.
+- Prepared configurable external media storage using environment variables.
+- Separated file storage from application logic.
+- Configured in-memory storage for automated tests.
+
+External storage activation requires valid provider credentials and connection verification.
+Remaining Steps — Amazon S3 Integration
+- Create an AWS account and an S3 bucket.
+- Configure IAM permissions for secure bucket access.
+- Obtain the required AWS credentials.
+- Populate the environment variables in .env.
+- Enable external storage by setting USE_S3=True.
+- Test file upload, retrieval, and deletion.
+- Verify file access permissions and security.
+Current Status: The project is configured to support Amazon S3, but the actual connection and integration testing are still pending.
