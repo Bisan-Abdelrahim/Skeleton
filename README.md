@@ -1,0 +1,94 @@
+# FinalProject — Django Project Skeleton
+
+## Overview
+
+A Django REST Framework project skeleton designed to follow best practices for project structure, dependency management, security, and maintainability.
+
+The goal is to establish a clean and reusable foundation before implementing business requirements.
+
+## 1. Project Initialization
+
+- Used Python 3.12.
+- Used UV for Python version, virtual environment, and dependency management.
+- Used `pyproject.toml` to define project dependencies.
+- Used `uv.lock` to ensure reproducible installations.
+- Used `.python-version` to maintain a consistent Python version.
+- Used `.venv` to isolate project dependencies.
+
+## 2. Dependency Management
+
+Dependencies are separated into two groups:
+
+### Core Dependencies
+
+- **Django:** Backend framework.
+- **Django REST Framework:** REST API development.
+- **Django Environ:** Environment variable management.
+
+### Development Dependencies
+
+- **Pytest:** Automated testing.
+- **Pytest-Django:** Django testing integration.
+- **Ruff:** Code linting and formatting.
+
+This separation keeps production dependencies minimal and development tools organized.
+
+## 3. Project Structure
+
+The Django project was initialized using a dedicated `config` package to separate project configuration from future business applications.
+
+```text
+FinalProject/
+├── config/
+│   ├── settings/
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   ├── production.py
+│   │   └── test.py
+│   ├── __init__.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── .env
+├── .env.example
+├── .gitignore
+├── .python-version
+├── .venv/
+├── manage.py
+├── pyproject.toml
+├── uv.lock
+└── README.md
+```
+
+## 4. Environment Variables
+
+Configuration values are separated from the source code using Django Environ.
+
+- `.env`: Stores actual environment-specific values and secrets.
+- `.env.example`: Provides a configuration template for other developers.
+- `.gitignore`: Excludes sensitive files, virtual environments, and generated files from version control.
+
+Configured environment variables:
+
+- `SECRET_KEY`
+- `DEBUG`
+- `ALLOWED_HOSTS`
+
+This follows the Twelve-Factor App principle of separating configuration from code.
+
+## 5. Settings Configuration
+
+Settings are divided into four modules to avoid duplication and support different environments.
+
+| File | Responsibility |
+|---|---|
+| `base.py` | Shared project settings. |
+| `development.py` | Local development configuration. |
+| `production.py` | Production and security configuration. |
+| `test.py` | Isolated testing configuration. |
+
+Each environment imports the shared settings from `base.py` and overrides specific values when necessary.
+
+`DJANGO_SETTINGS_MODULE` determines which settings module Django uses.
+
