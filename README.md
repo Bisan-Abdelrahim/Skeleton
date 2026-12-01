@@ -92,3 +92,13 @@ Each environment imports the shared settings from `base.py` and overrides specif
 
 `DJANGO_SETTINGS_MODULE` determines which settings module Django uses.
 
+## 6. Database Configuration
+
+- Selected PostgreSQL for development and production consistency.
+- Installed `psycopg` as the database driver using UV.
+- Created a dedicated database and application user.
+- Stored database credentials in environment variables.
+- Centralized database configuration in `base.py`.
+- Verified the database connection before applying migrations.
+
+Initial migrations are deferred until the custom user model is configured.
