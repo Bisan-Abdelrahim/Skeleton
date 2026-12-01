@@ -11,3 +11,7 @@ PASSWORD_HASHERS = [
 DATABASES["default"]["TEST"] = {
     "NAME": "test_finalproject",
 }
+
+STORAGES["default"] = {
+    "BACKEND": "django.core.files.storage.InMemoryStorage",
+}
