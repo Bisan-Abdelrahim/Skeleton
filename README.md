@@ -102,3 +102,14 @@ Each environment imports the shared settings from `base.py` and overrides specif
 - Verified the database connection before applying migrations.
 
 Initial migrations are deferred until the custom user model is configured.
+
+## 7. Application Structure and Custom User Model
+
+- Organized applications under the `apps/` package.
+- Created a custom user model using `AbstractUser`.
+- Registered the custom user model in Django Admin.
+- Prepared services, selectors, serializers, helpers, and tests.
+- Configured versioned API routing.
+- Applied initial PostgreSQL migrations.
+
+This structure improves modularity, separation of concerns, and future extensibility.
