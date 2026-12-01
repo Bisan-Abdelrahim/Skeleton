@@ -113,3 +113,12 @@ Initial migrations are deferred until the custom user model is configured.
 - Applied initial PostgreSQL migrations.
 
 This structure improves modularity, separation of concerns, and future extensibility.
+
+
+## 8. Common and Infrastructure
+
+- Created `common/` for shared, reusable components and utilities.
+- Created `infrastructure/` for future external service integrations.
+- Separated shared functionality and external integrations from domain-specific business logic.
+
+Additional modules will be introduced only when required to avoid overengineering.
