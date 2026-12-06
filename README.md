@@ -102,3 +102,80 @@ Each environment imports the shared settings from `base.py` and overrides specif
 - Verified the database connection before applying migrations.
 
 Initial migrations are deferred until the custom user model is configured.
+
+## 7. Application Structure and Custom User Model
+
+- Organized applications under the `apps/` package.
+- Created a custom user model using `AbstractUser`.
+- Registered the custom user model in Django Admin.
+- Prepared services, selectors, serializers, helpers, and tests.
+- Configured versioned API routing.
+- Applied initial PostgreSQL migrations.
+
+This structure improves modularity, separation of concerns, and future extensibility.
+
+
+## 8. Common and Infrastructure
+
+- Created `common/` for shared, reusable components and utilities.
+- Created `infrastructure/` for future external service integrations.
+- Separated shared functionality and external integrations from domain-specific business logic.
+
+Additional modules will be introduced only when required to avoid overengineering.
+
+## 9. DRF Configuration
+
+- Centralized REST Framework settings in `base.py`.
+- Configured session-based authentication.
+- Required authentication by default.
+- Created a reusable pagination class in `common/`.
+
+This ensures consistent API behavior and secure defaults.
+
+## 10. Code Quality and Testing
+
+- Configured Ruff for linting and formatting.
+- Configured Pytest in `pyproject.toml`.
+- Prepared an isolated PostgreSQL test database.
+- Organized application-level and project-level tests.
+- Added initial user model and settings tests.
+
+This ensures consistent code quality and prepares the project for automated testing.
+
+
+## External Media Storage
+
+- Added `django-storages` with S3 support.
+- Prepared configurable external media storage using environment variables.
+- Separated file storage from application logic.
+- Configured in-memory storage for automated tests.
+
+External storage activation requires valid provider credentials and connection verification.
+Remaining Steps — Amazon S3 Integration
+- Create an AWS account and an S3 bucket.
+- Configure IAM permissions for secure bucket access.
+- Obtain the required AWS credentials.
+- Populate the environment variables in .env.
+- Enable external storage by setting USE_S3=True.
+- Test file upload, retrieval, and deletion.
+- Verify file access permissions and security.
+Current Status: The project is configured to support Amazon S3, but the actual connection and integration testing are still pending.
+
+
+## Docker Integration
+
+Docker was added to provide a consistent and isolated environment for running the project.
+
+### Architecture
+- **Django:** Runs in a custom image built using the project Dockerfile.
+- **PostgreSQL:** Runs in a separate container using the official PostgreSQL image.
+- **Docker Compose:** Manages both services and their communication.
+- **Volumes:** Persist database data independently of containers.
+- **Dockerignore:** Excludes unnecessary and sensitive files from the build context.
+
+
+ Access Django Admin at `http://localhost:8000/admin/`.
+
+To stop the containers:
+
+`docker compose down`
