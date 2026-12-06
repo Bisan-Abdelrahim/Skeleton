@@ -160,3 +160,22 @@ Remaining Steps — Amazon S3 Integration
 - Test file upload, retrieval, and deletion.
 - Verify file access permissions and security.
 Current Status: The project is configured to support Amazon S3, but the actual connection and integration testing are still pending.
+
+
+## Docker Integration
+
+Docker was added to provide a consistent and isolated environment for running the project.
+
+### Architecture
+- **Django:** Runs in a custom image built using the project Dockerfile.
+- **PostgreSQL:** Runs in a separate container using the official PostgreSQL image.
+- **Docker Compose:** Manages both services and their communication.
+- **Volumes:** Persist database data independently of containers.
+- **Dockerignore:** Excludes unnecessary and sensitive files from the build context.
+
+
+ Access Django Admin at `http://localhost:8000/admin/`.
+
+To stop the containers:
+
+`docker compose down`
